@@ -1,0 +1,8 @@
+Q7 | VERIFICAÇÃO FINITA | interseção sem impor equilíbrio
+OK | primos ímpares até 10000 | 753378 pares
+OK | 564 superiores | 618 inferiores | 3 em ambos
+OK | (3,13) | 189 e 125 não quadrados | 3 fora da recorrência
+p q x_superior x_inferior
+13 181 49 47
+13 2521 184 177
+181 2521 676 674

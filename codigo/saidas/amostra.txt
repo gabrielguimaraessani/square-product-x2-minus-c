@@ -1,0 +1,5 @@
+Q4 | VERIFICAÇÃO FINITA | reconstrução condicionada à regra de coleta
+OK | 36231 primos em [750000, 1250000] | 512 posições por primo
+OK | 160 matrizes distintas | 4107 vetores ordenados
+OK | uma única constante por matriz em toda a faixa | mesma ordem que as sementes
+OK | amostra_reconstruida.csv | c=924337 no caso 79 (base zero)

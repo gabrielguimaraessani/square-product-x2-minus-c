@@ -1,0 +1,22 @@
+{
+  "censo": {
+    "polinomios": 3244,
+    "pontos": 415232,
+    "pares": 19827328,
+    "acertos": 2532,
+    "gap1": 34,
+    "gap2": 52,
+    "conferencias_diretas": 19827328,
+    "violacoes": 0
+  },
+  "inedita": {
+    "polinomios": 160,
+    "pontos": 81920,
+    "pares": 4910080,
+    "acertos": 1,
+    "gap1": 1,
+    "gap2": 0,
+    "conferencias_diretas": 4910080,
+    "violacoes": 0
+  }
+}

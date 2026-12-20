@@ -1,0 +1,456 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=24mm,vmargin=20mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{tinta}{RGB}{15,75,86}
+\usepackage[colorlinks=true,allcolors=tinta,bookmarksnumbered=true,
+  pdftitle={When two values of x²−c have a square product},
+  pdfauthor={Gabriel Magalhães Nunes Guimarães}]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\sfpart}{sf}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\mytitle}{When two values of \texorpdfstring{$x^2-c$}{x²−c} have a square product}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\pagestyle{myheadings}
+\markboth{Square products}{\small Square products \hfill Number theory\hspace{1em}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries \mytitle\par}
+  \vspace{6pt}
+  {\normalsize Gabriel Magalh\~aes Nunes Guimar\~aes\par}
+  \vspace{2pt}
+  {\footnotesize ORCID: \href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233} \enspace$\cdot$\enspace License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}\par}
+\end{center}
+\begin{abstract}
+For $Q(x)=x^2-c$, where $c$ is an odd prime and $x,k$ are integers with $x>\sqrt c$ and $k\ge1$, we characterize
+the square products $Q(x)Q(x+k)$ in terms of divisors of $k^2$. The common squarefree
+part is at most $k(k+2)$, or $k(k+2)/4$ if $k$ is even.
+For $k=1$ and $c=pq$ with odd primes $p<q$, nontrivial positions occur
+on both sides of $\sqrt c$ if and only if both factors are
+Cosgrave--Dilcher primes. The minimum ratio $q/p$ in that case is $181/13$.
+In $[\alpha X,X]$, for fixed $0<\alpha<1$, only $O_\alpha(X)$ pairs of
+primes admit a nontrivial position. Nevertheless, by Ford's lemma
+on prime linear forms, the squarefree part is unbounded above the square root
+even under the condition $q<2p$.
+\end{abstract}
+
+\section{The starting identity}\label{sec:conv}
+For a positive integer $c$, write $Q(x)=x^2-c$. When $c=13$, we have $Q(4)=3$ and $Q(5)=12$. Their product is a square and both
+values have squarefree part $3$. We shall see that, for an odd prime $c$, this squarefree part
+is forced at consecutive positions above $\sqrt c$. How does this restriction change
+when $c$ has two distinct prime factors?
+
+For a positive integer $m$, define $\sfpart(m)$ by the unique representation
+$m=\sfpart(m)u^2$ with $u>0$ an integer and $\sfpart(m)$ squarefree.
+Thus $\sfpart(1)=1$, and $\sfpart(m)$ is the product of the primes dividing $m$ to an odd exponent.
+By parity of prime exponents, two nonzero integers have a square product if and only if they have the same
+sign and their absolute values have the same squarefree part.
+
+\begin{lemma}\label{lem:norma}
+If $c,k$ are positive integers, $x\in\Z$, $y=x+k$, and $T=xy-c$, then
+\begin{equation}\label{eq:norma}
+ T^2-Q(x)Q(y)=ck^2.
+\end{equation}
+If $Q(x)Q(y)=z^2$ with $z$ a positive integer, then the factors $T-z$ and $T+z$ of
+$ck^2$ have the same parity as each other and both have the same sign as $T$.
+\end{lemma}
+\begin{proof}
+Gaitanas \cite[Lemma~1]{E02} shows that $f(t)f(t+1)=f(f(t)+t)$ for every
+monic quadratic polynomial $f$. Taking $f(t)=t^2-c/k^2$ and $t=x/k$, we have
+$f(t)+t=T/k^2$. Multiplying by $k^4$ yields \eqref{eq:norma}, which also
+follows by direct expansion. Now $|T|>z$ and the two factors differ by $2z$.
+\end{proof}
+
+\section{Distance and squarefree part for a prime constant}\label{sec:prima}
+\begin{theorem}\label{thm:lista}
+Let $c$ be an odd prime and let $x,k$ be integers with $x>\sqrt c$ and $k\ge1$.
+The product $Q(x)Q(x+k)$ is a square if and only if, for some positive divisor
+$j$ of $k^2$,
+\begin{equation}\label{eq:criterio}
+ (2x+k)^2=(j+2)(k^2/j+2c).
+\end{equation}
+In that case, the common squarefree part $s$ satisfies
+\begin{equation}\label{eq:lista}
+ s\in\{\sfpart(j(j+2)): j\mid k^2,\ j>0\},\qquad s\le k(k+2).
+\end{equation}
+If $k=2h$, then moreover
+\begin{equation}\label{eq:par}
+ s\in\{\sfpart(\ell(\ell+1)): \ell\mid h^2,\ \ell>0\},\qquad s\le h(h+1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $y=x+k$ and $T=xy-c$. If the product is a square, write $Q(x)=su^2$ and $Q(y)=sv^2$ with integers $0<u<v$
+and $z=suv$. Since $T>0$, the factors in Lemma~\ref{lem:norma} are
+positive. By the primality of $c$, we may label them $cj$ and $d$, without
+prescribing their order. We have $dj=k^2$, even when $c\mid k$. Hence
+\[
+ (2x+k)^2=4T+4c+k^2=2(cj+d)+4c+dj=(j+2)(d+2c).
+\]
+Conversely, \eqref{eq:criterio} with $d=k^2/j$ gives $2T=cj+d$. Thus $cj-d$
+is even and $Q(x)Q(y)=T^2-ck^2=((cj-d)/2)^2$.
+
+Since $k^2+2T=Q(x)+Q(y)$, we have $k^2+2(T\pm z)=s(v\pm u)^2$.
+Both squares are positive. From $j^2(k^2+2d)=k^2j(j+2)$ it follows that
+\[
+ s=\sfpart(k^2+2d)=\sfpart(j(j+2)).
+\]
+If $j\le k$, we use $j(j+2)\le k(k+2)$. If $j\ge k$, then $d\le k$, so $s\le k^2+2d\le k(k+2)$.
+For $k=2h$, the factors $cj$ and $d$ have an even product and the same parity, hence
+both are even. Since $c$ is odd, write $j=2\ell$ and $d=2m$ with
+$\ell m=h^2$. Factoring out the square $4$, we obtain
+$s=\sfpart(h^2+m)=\sfpart(\ell(\ell+1))$. If $m\le h$, we use the first expression; if $m>h$, then $\ell<h$ and we use the second.
+\end{proof}
+
+\begin{corollary}[The two smallest distances]\label{cor:dois}
+Fix an odd prime $c$ and an integer $x>\sqrt c$. In each row below,
+$Q(x)Q(x+k)$ is a square if and only if some integer $t$ satisfies
+the conditions on $x$, $c$, and the domain.
+\[
+\begin{array}{c|ccc|cc}
+ k & x & c & \text{domain} & Q(x)& Q(x+k)\\ \hline
+ 1 &3t+1&6t(t+1)+1&t\geq1&3t^2&3(t+1)^2\\
+ 2 &2t-1&2t^2-1&t\geq2&2(t-1)^2&2(t+1)^2
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+For $k=1$, we have $(T-z,T+z)=(1,c)$, hence $2x(x+1)=3c+1$.
+Modulo $3$ this forces $x\equiv1$, whence $x=3t+1$, $t\ge1$, and
+$c=6t(t+1)+1$. For $k=2$, the even factors with product $4c$ are $2$ and $2c$.
+Thus $T=c+1$ and $(x+1)^2=2(c+1)$, so $x+1=2t$, $t\ge2$, and
+$c=2t^2-1$. Conversely, direct substitution yields the last two columns,
+with $x>0$ and $Q(x)>0$ in both rows.
+\end{proof}
+In the first row, $c$ is the $(t+1)$-st centered dodecagonal number
+\cite{R63,R73}. The primes of the second family appear in \cite{R64}.
+The lists in Theorem~\ref{thm:lista} are necessary conditions.
+For $c=7$ and $k=2$, the list \eqref{eq:par} contains only $2$.
+Although $Q(3)=2$ and $Q(5)=18$ have this squarefree part, $Q(7)=42$.
+Hence $Q(3)Q(5)$ is a square whereas $Q(5)Q(7)$ is not.
+
+\section{Composite constants}\label{sec:comp}
+The restriction \eqref{eq:lista} already fails for $c=13\,118\,869=3307\cdot3967$.
+The factors are prime by trial division up to $57$ and $62$, respectively,
+and $3307<3967<2\cdot3307$. For $k=1$,
+\[
+ Q(3622)=15,\qquad Q(3623)=7260=15\cdot22^2,\qquad s=15>3.
+\]
+Here $T=3637$ and $z=330$ recover the factors $T-z=3307$ and $T+z=3967$.
+
+\begin{proposition}\label{prop:comp}
+For $k=1$ and varying odd composite $c$, the common squarefree part of
+pairs with a square product above $\sqrt c$ is unbounded.
+\end{proposition}
+\begin{proof}
+For each prime $s\ge7$ with $s\equiv3\pmod4$, take
+$x=(3s-1)/2$. Then $c=x^2-s=((s-1)/2)((9s-1)/2)$ is the product of
+two odd integers greater than $1$, and $Q(x)=s$, $Q(x+1)=4s$.
+There are infinitely many primes in this residue class, since if $P$ were the product of all of them,
+$4P-1$ would have a prime divisor congruent to $3\pmod4$ not dividing $P$.
+\end{proof}
+
+\section{Consecutive positions on both sides of the square root}\label{sec:sinais}
+Let $c=pq$, with odd primes $p<q$, and take $k=1$. The positions $x,x+1$ are consecutive; we do not require $p,q$ to be consecutive primes. The reflection
+$x\mapsto-x-1$ swaps the values of $Q$ and preserves $T$, so
+it suffices to consider $x\ge0$. For $Q(x)Q(x+1)=z^2$ with $z$ a positive integer,
+we call the position \emph{nontrivial} when
+$\{|T-z|,|T+z|\}=\{p,q\}$. This excludes $(1,c)$ and $(-c,-1)$.
+
+\begin{theorem}[Bilateral classification]\label{thm:bilateral}
+An integer $x\ge0$ is a nontrivial position if and only if it satisfies one of the equations
+\begin{align}
+ (2x+1)^2&=(2p+1)(2q+1) &&\text{(upper branch)},\label{eq:mais}\\
+ (2x+1)^2&=(2p-1)(2q-1) &&\text{(lower branch)}.\label{eq:menos}
+\end{align}
+The first implies $x>\sqrt c$ and the second implies $x+1<\sqrt c$.
+In both cases $z=(q-p)/2$. Each sign gives at most one position.
+If $q<2p$, the two signs are incompatible.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:norma}, the ordered factors $T-z,T+z$ of a
+nontrivial position are $(p,q)$ or $(-q,-p)$. Hence $2z=q-p$ and
+$2T=\varepsilon(p+q)$ with $\varepsilon=\pm1$.
+Since $(2x+1)^2=4c+4T+1$, we obtain the corresponding equation.
+Conversely, that equation determines $T$ and recovers the same pair
+of factors with $z=(q-p)/2$, so $Q(x)Q(x+1)=z^2$.
+Each square product on the right-hand side has a unique positive odd square root.
+
+Write $2p+\varepsilon=su^2$ and $2q+\varepsilon=sv^2$ with $s$ squarefree
+and $0<u<v$ odd. Then $2x+1=suv$. Subtracting
+$4c=(su^2-\varepsilon)(sv^2-\varepsilon)$ from $(suv\mp1)^2$, we obtain
+\[
+\begin{array}{c|cc}
+ \varepsilon & Q(x) & Q(x+1)\\ \hline
+ +1 & s((v-u)/2)^2 & s((u+v)/2)^2\\
+ -1 & -s((u+v)/2)^2 & -s((v-u)/2)^2 .
+\end{array}
+\]
+This yields the strict locations and identifies the squarefree part of the absolute values.
+Finally, let $U$ and $V$ be the positive square roots of the products in \eqref{eq:mais}
+and \eqref{eq:menos}, respectively. Each root lies strictly between
+the smaller factor and the arithmetic mean of the factors. Hence $4p<U+V<2(p+q)$.
+For $q<2p$ it follows that $2<U-V=4(p+q)/(U+V)<1+q/p<3$, which rules out
+both roots being integers.
+\end{proof}
+For example, for the primes $3121$ and $3613$, we have $2p-1=79^2$ and $2q-1=85^2$.
+Thus $x=3357$, $Q(x)=-82^2$, and $Q(x+1)=-3^2$.
+Since $q<2p$, only the lower branch occurs.
+
+Cosgrave and Dilcher \cite[\S6]{CD1} and \cite[Corollary~6 and Lemma~5]{CD2}
+studied the equation $r^2=3t^2+3t+1$. This equation is equivalent to $(2r)^2-3(2t+1)^2=1$. Following Stokes
+\cite[arXiv v3, Definition~2.7 and Remark~2.8]{Stokes}, we call the primes $r\equiv1\pmod3$
+satisfying it for some $t\in\Z$ \emph{Cosgrave--Dilcher primes}.
+
+\begin{proposition}\label{prop:ambos}
+Define $B_0=1$, $B_1=13$, and $B_{i+2}=14B_{i+1}-B_i$ for $i\ge0$.
+For odd primes $p<q$, there is a nontrivial position on each side of $\sqrt{pq}$ if and only if
+$p$ and $q$ are terms of this sequence, or equivalently both are
+Cosgrave--Dilcher primes. In that case $q/p\ge181/13$, with equality only
+for $(13,181)$.
+\end{proposition}
+\begin{proof}
+Multiplying \eqref{eq:mais} and \eqref{eq:menos} for the two positions,
+we see that $4p^2-1$ and $4q^2-1$ have the same squarefree part $D>1$, since
+$(2r-1)^2<4r^2-1<(2r)^2$ for $r=p,q$. Thus $2p$ and $2q$ are first
+coordinates of positive solutions to $a^2-Db^2=1$.
+
+Among the units $w=a+b\sqrt D>1$ of norm $1$ with $a,b\in\Z$, there is
+a smallest one, $e=A+C\sqrt D$, because $a=(w+w^{-1})/2$ is an integer increasing
+with $w$. Choose $n$ with $e^n\le w<e^{n+1}$. Since $e^{-1}=A-C\sqrt D$,
+the quotient $w/e^n$ still has integer coefficients, has norm $1$, and lies in $[1,e)$,
+so it equals $1$. The first coordinates $a_n=(e^n+e^{-n})/2$ satisfy
+\[
+ a_0=1,\qquad a_1=A,\qquad a_{n+2}=2Aa_{n+1}-a_n.
+\]
+Modulo $2$, $a_{2i}$ is odd. Modulo $A$, $a_{2i+1}$ is zero.
+Therefore $A\mid\gcd(2p,2q)=2$ and $A\ge2$, whence $DC^2=3$ and
+$e=2+\sqrt3$. Since $e^2+e^{-2}=14$, the halves $a_{2i+1}/2$
+satisfy the recurrence for $B_i$ with the same initial values.
+
+For $D=3$, $2+\sqrt3$ is indeed the smallest unit of norm $1$ greater
+than $1$, since $A\ge2$. Thus $(2r)^2-3(2t+1)^2=1$ forces
+$r=B_i$ for $r>0$, taking $|2t+1|$ as the second coordinate.
+Conversely, if $r=B_i$, the odd power gives $(2r-1)(2r+1)=3b^2$ with
+$b$ odd, so $t=(b-1)/2$ works. The recurrence gives $B_i\equiv1\pmod{12}$.
+The factors $2r-1$ and $2r+1$ are coprime, and $2r+1\equiv3\pmod4$ is not a
+square. Their squarefree parts are $1$ and $3$, in that order.
+Applying this to $p$ and $q$, we obtain both signs.
+
+The successive ratios begin with $13$ and $181/13$ and increase strictly
+under iteration of the increasing function $t\mapsto14-1/t$ for $t>0$.
+Since $B_0=1$ and skipping terms multiplies ratios greater than $1$, the
+minimum among prime terms is $B_2/B_1$. The numbers $13$ and $181$ are
+prime by trial division up to their square roots and yield $x=49$ and $x=47$
+on the upper and lower branches, respectively.
+\end{proof}
+The sequence is known \cite{PellOEIS}. With $e=2+\sqrt3$, the term $3$ listed in
+\cite{PellPrimos} does not satisfy the formula $(e^{2i+1}+e^{-2i-1})/4$
+for $i\in\Z$, since $i\mapsto-i-1$ preserves the value and $B_i\equiv1\pmod{12}$.
+Since $B_{i+1}/B_i\ge13$, there are $O_\alpha(1)$ terms, and hence $O_\alpha(1)$ pairs
+with both signs, in $[\alpha X,X]$ for any fixed $0<\alpha<1$.
+
+\section{Frequency and size of the squarefree part}\label{sec:raridade}
+Freiberg and Pomerance \cite[arXiv version, Theorem~1 and \S3.2]{FP} obtain order
+$X/\log X$ for the number of ordered pairs of distinct primes
+$p,q\le X$ with $(p-1)(q-1)$ a square, and note the adaptation to $(p+1)(q+1)$.
+Replacing $p$ by $2p$ loses primality. We use the same idea of fixing
+the two quadratic multipliers and sieving the common squarefree part.
+
+\begin{proposition}\label{prop:freq}
+Fix $0<\alpha<1$ and $0\le\delta<1-\alpha$. Let $\mathcal P(X)$ be the
+set of pairs of odd primes $\alpha X\le p<q\le X$ with
+$q-p>\delta X$. For $L\ge1$, denote by $\mathcal E_L(X)$ the subset
+admitting a nontrivial consecutive position with common squarefree part
+$s\ge L$. As $X\to\infty$,
+\[
+ \#\mathcal E_L(X)\ll_\alpha \frac{X}{\log(2L)}
+ \quad\text{uniformly in }L\ge1,\qquad
+ \frac{\#\mathcal E_1(X)}{\#\mathcal P(X)}
+ \ll_{\alpha,\delta}\frac{(\log X)^2}{X}.
+\]
+\end{proposition}
+\begin{proof}
+Fix $\varepsilon\in\{-1,1\}$ and $S=2^j\le 2X+1$ with an integer $j\ge0$.
+By Theorem~\ref{thm:bilateral}, in the interval $S\le s<2S$ it suffices to count
+\[
+ su^2-\varepsilon=2p,\qquad sv^2-\varepsilon=2q,\qquad
+ 1\le u<v\le U=\sqrt{(2X+1)/S}.
+\]
+For an upper bound, we drop the separation condition and the requirement that $s$ be
+squarefree. With $u,v$ fixed, set $\Delta=2uv(v-u)(v+u)$ and
+$Y=S^{1/8}$. For sufficiently large $X$, we have $p,q\ge\alpha X>Y$.
+Each prime $\ell\le Y$ not dividing $\Delta$ forbids two distinct residue
+classes of $s$ modulo $\ell$, namely $\varepsilon u^{-2}$ and
+$\varepsilon v^{-2}$.
+
+\smallskip\noindent\textit{Two-class sieve.}
+For each such prime, let $f_\ell(s)$ equal $-1$ on the forbidden
+classes and $g_\ell=2/(\ell-2)$ on the remaining classes. Its average over a period
+is zero and the average of its square is $g_\ell$. For squarefree $d\le Y$
+coprime to $\Delta$, define
+\[
+ f_d=\prod_{\ell\mid d} f_\ell,\qquad g_d=\prod_{\ell\mid d}g_\ell,\qquad
+ F=\sum_d f_d,\qquad G=\sum_d g_d,
+\]
+including $f_1=g_1=1$. The sums run over these $d$ and the products
+over prime divisors. At every surviving $s$, we have $F(s)=G$.
+By the Chinese remainder theorem, the average of $f_df_e$ modulo
+$\operatorname{lcm}(d,e)$ is zero if $d\ne e$, since some prime appears
+only once, and equals $g_d$ if $d=e$. Since $3\mid uv(v^2-u^2)$, only
+primes $\ell\ge5$ enter, so $|f_d|\le1$. The error from an incomplete period
+is at most $2\operatorname{lcm}(d,e)\le2de$ per pair. Summing over $d,e\le Y$,
+\[
+ \sum_{S\le s<2S} F(s)^2=SG+O(Y^4).
+\]
+Dividing by $G^2$, with $G\ge1$ and $Y^4=\sqrt S$, we obtain $O(S/G)$
+survivors.
+
+\smallskip\noindent\textit{Estimate for $G$.}
+Write $W(n)=\prod_{\ell\mid n}(1-1/\ell)^{-2}$ and let $\tau(n)$ be the
+number of positive divisors of $n$. For $n\le Y$, collect in $d$ the primes
+occurring in $n$ to exponent $1$ that do not divide $\Delta$.
+Then $n=db$, $(d,b)=1$, and $\tau(d)/d\le g_d$.
+In $b$, the primes dividing $\Delta$ have arbitrary exponents and all other prime factors, if any,
+have exponent at least $2$. Hence
+\[
+ \left(\sum_{a\le\sqrt Y}\frac1a\right)^2
+ \le\sum_{n\le Y}\frac{\tau(n)}n
+ \le G W(\Delta)\prod_{\ell\ \text{prime}}
+ \left(1+\sum_{j\ge2}\frac{j+1}{\ell^j}\right)\ll G W(\Delta).
+\]
+The first double sum counts products of two integers up to $\sqrt Y$.
+The infinite product converges since each factor is $1+O(\ell^{-2})$.
+Because the harmonic sum up to $\sqrt Y=S^{1/16}$ is $\gg\log(2S)$,
+it follows that $1/G\ll W(\Delta)/\log^2(2S)$.
+
+\smallskip\noindent\textit{Summation over the multipliers.}
+Set $h_\ell=(1-1/\ell)^{-8}-1=O(1/\ell)$. Expanding
+$W(n)^4=\prod_{\ell\mid n}(1+h_\ell)$, each term indexed by a squarefree $d$
+occurs in $\lfloor V/d\rfloor$ integers $n\le V$.
+Since $h_\ell>0$, for $V\ge1$ we obtain
+\[
+ \sum_{n\le V} W(n)^4
+ \le V\prod_{\ell\ \text{prime}}
+ \left(1+\frac{h_\ell}{\ell}\right)\ll V.
+\]
+Since $W(\Delta)\le4W(u)W(v)W(v-u)W(v+u)$, the inequality of means
+bounds this weight by the sum of the fourth powers of the four values of $W$.
+Each argument lies in $[1,2U]$ and assumes each value at most $U$ times.
+Hence $\sum_{u<v\le U}W(\Delta)\ll U^2$.
+The dyadic interval contributes $O(SU^2/\log^2(2S))=O(X/\log^2(2S))$.
+Summing over $S=2^j$ with $j\ge0$ and $2S>L$, we use
+$\sum_{j\ge0,\,2^{j+1}>L}(j+1)^{-2}\ll1/\log(2L)$.
+Summing over both signs yields the first bound.
+
+Choose $\eta>0$ with $2\eta<1-\alpha-\delta$. By the prime number
+theorem \cite[eq.~(27.2.3)]{DLMFpi}, each of the intervals
+$[\alpha X,(\alpha+\eta)X]$ and $[(1-\eta)X,X]$ contains
+$(\eta+o(1))X/\log X$ primes. Every choice of one prime from each
+interval belongs to $\mathcal P(X)$ for sufficiently large $X$. Taking $L=1$
+yields the second bound. A pair admitting both signs is counted
+only once in the union.
+\end{proof}
+
+Rarity among prime pairs is compatible with arbitrarily large squarefree
+parts. We use $\mathrm{DHL}^*(50;2)$ from Ford
+\cite[Lemma~2, p.~3563 and Appendix~A]{Ford}. For $50$ distinct linear forms
+$a_i n+b_i$ with integer coefficients and $a_i>0$, suppose that for every
+prime $\ell$ some integer $n$ avoids divisibility by $\ell$ in all $50$ forms.
+Then there exist two fixed distinct indices whose forms are simultaneously
+prime for infinitely many integers $n$.
+
+\begin{theorem}\label{thm:ilimitada}
+For every $H>0$, there exist infinitely many distinct semiprimes $c=pq$, with
+odd primes $p<q<2p$, that admit a nontrivial position
+$x>\sqrt c$ for $k=1$ with $\sfpart(Q(x))=\sfpart(Q(x+1))>H$.
+\end{theorem}
+\begin{proof}
+Fix an odd prime $R>H$. For $M=R(2Rn+1)$ and the $50$ odd integers
+$u=251,253,\ldots,349$, consider the distinct linear forms with positive leading coefficients
+\[
+ L_u(n)=\frac{u^2M-1}{2}=R^2u^2n+\frac{Ru^2-1}{2}.
+\]
+For any odd prime $\ell\ne R$, choose $n\equiv-(2R)^{-1}\pmod\ell$.
+Then $\ell\mid M$, which for $\ell=R$ holds identically. Hence $2L_u(n)\equiv-1
+\pmod\ell$ for all $u$. For $\ell=2$, choose $n$ so that $M\equiv R+2n
+\equiv3\pmod4$. Since $u^2\equiv1\pmod4$, all forms take odd values.
+
+By Ford's lemma, there exist fixed $u<v$ such that $p=L_u(n)$ and $q=L_v(n)$ are prime
+for infinitely many $n$. Necessarily $n\ge0$, so $M\ge3$ and $2<p<q$.
+The products $pq$ grow with $n$, and
+\[
+ 2(2p-q)=M(2u^2-v^2)-1\ge M(2\cdot251^2-349^2)-1=4201M-1>0.
+\]
+Since $(2p+1)(2q+1)=(Muv)^2$, Theorem~\ref{thm:bilateral} yields the nontrivial
+upper position $x=(Muv-1)/2$. The values of $Q$ are
+$M((v-u)/2)^2$ and $M((v+u)/2)^2$, even when $M$ has square factors.
+Since $R\nmid 2Rn+1$, we have $v_R(M)=1$ and $\sfpart(M)\ge R>H$.
+\end{proof}
+
+\section{Finite verifications}\label{sec:computador}
+Among the first $w$ integers above $\sqrt c$, we tested the $w-k$ pairs
+at each distance $1\le k\le64$ by integer square root, squarefree parts, and
+\eqref{eq:criterio}. Over all $3\,244$ odd primes up to $30\,000$
+with $w=128$, there were $2\,532$ square products among $19\,827\,328$ pairs,
+of which $34$ occurred at $k=1$ and $52$ at $k=2$. For the $160$ primes of the supplement
+in $[750\,000,1\,250\,000]$ with $w=512$, the only hit among $4\,910\,080$
+pairs was $(c,x,k)=(924\,337,1177,1)$.
+
+In $[2^{23},2^{24})$, each class of $m$ primes sharing the same
+$\sfpart(2p+\varepsilon)$ contributes $m(m-1)/2$ pairs. Among
+$131\,947\,697\,778$ distinct pairs, there were $27\,868$ on the upper branch
+and $29\,591$ on the lower branch. Requiring $p^2,q^2\ge2^{47}$ gave $7\,449$
+and $8\,386$ among $44\,471\,312\,028$ pairs. The two branches are disjoint because
+$q<2p$. Among the $753\,378$ pairs of distinct odd primes up to $10\,000$,
+there were $564$ on the upper branch and $618$ on the lower branch. Their intersection consists
+of the three pairs formed by $13,181,2521$.
+
+For the $1\,431$ pairs of distinct odd primes up to $257$, direct search
+over $176\,730$ positions yielded $12$ nontrivial upper and $22$ nontrivial lower positions.
+It suffices to test $x\ge0$ with $2x(x+1)\le3c+1$, since $|T-z|$ and $|T+z|$ have
+product $c$ and hence sum $2|T|\le c+1$.
+
+Among seven examples of Theorem~\ref{thm:ilimitada}, the choice
+$R=13$, $n=1$, $u=273$, $v=277$ gives $p=13\,079\,839$, $q=13\,465\,939$,
+and $x=13\,271\,485$. Here $M=351=3^2\cdot39$, with $s=39$.
+
+\section{Dependencies}\label{sec:dep}
+Theorems~\ref{thm:lista} and \ref{thm:bilateral} each use
+Gaitanas's identity independently. Proposition~\ref{prop:ambos} uses Pell's
+equation. Proposition~\ref{prop:freq} starts from Theorem~\ref{thm:bilateral};
+the numerator sieve is elementary,
+and the prime number theorem enters only in the denominator.
+The application of Ford's lemma to Theorem~\ref{thm:ilimitada} was suggested
+in an external referee report. This note makes no claim of bibliographic priority
+for the identities, methods, or results used.
+
+\paragraph{Limitations.}
+We do not determine the exact order of magnitude of the frequency, a growth rate for $s$ in terms
+of $c$, or the infinitude of primes in the families of Corollary~\ref{cor:dois}
+and Proposition~\ref{prop:ambos}. Ford's lemma does not permit fixing the pair of
+linear forms in advance. The censuses do not measure the computational cost of finding a position or factoring $c$.
+
+\paragraph{Resources.}
+AI assistance was used for mathematical and bibliographic analysis,
+drafting, and programming. Exact Python~3 verifications and
+typesetting were performed locally. All proofs can be checked by hand and
+are independent of the computational tests.
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{referencias}
+\endgroup
+\end{document}

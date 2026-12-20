@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hmargin=25mm,vmargin=24mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{tinta}{RGB}{15,75,86}
+\usepackage[colorlinks=true,allcolors=tinta,pdftitle={Verification and reproducibility supplement}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\topo}[2]{%
+  {\sffamily\small\color{tinta} SQUARE PRODUCTS \hfill SUPPLEMENT \enspace / \enspace #1\par}
+  \vspace{2pt}{\color{tinta}\hrule}\vspace{12pt}
+  {\sffamily\bfseries\LARGE #2\par}}
+\newcommand{\subtitulo}[1]{\par\smallskip{\sffamily\bfseries\large\color{tinta}#1\par}\nopagebreak}
+\newcommand{\arq}[1]{{\small\texttt{\detokenize{#1}}}}
+\begin{document}
+\topo{01}{How to verify the 160 primes and 4,107 vectors}
+Supplement to \emph{When two values of $x^2-c$ have a square product}, \S6.
+
+\textbf{Finite claim.} Under the rule below, each of the 160 archived
+matrices corresponds to a unique prime in the interval $[750\,000,1\,250\,000]$.
+The order of the recovered primes coincides with the order reconstructed from the
+pseudorandom seeds. The standalone original list of primes was not preserved;
+this coincidence verifies the deterministic reconstruction but does not independently
+authenticate the original sampling.
+
+\subtitulo{From position to matrix}
+For a prime $c$ in the interval, consider the 512 integers starting at
+$\lfloor\sqrt c\rfloor+1$ in four consecutive blocks of 128. For each
+position $x$, compute $d=x^2-c$ and divide out all powers of primes
+up to 31. Denote the positive cofactor by $r$. The stratum $e$ is defined by
+$2^e\le r<2^{e+1}$. Within each block, visit the strata in order of first
+occurrence, preserving increasing order of $x$ within each stratum.
+
+If a stratum contains $m$ positions, examine only the first
+$\lceil m/4\rceil$. \emph{After} this truncation, retain $r=1$ or $r$ having
+one or two prime factors in $[37,251]$, counted with multiplicity. With
+$p_0=2,p_1=3,\ldots$ in increasing order, the binary row is encoded as the integer
+\[
+       V(d)=\sum_{p_j\le251}\bigl(v_{p_j}(d)\bmod 2\bigr)\,2^j .
+\]
+Each line of \arq{dados/matrizes_q4.txt} records $n$, the nullity
+$\nu=n-\operatorname{rank}_{\mathbb F_2}$, and the $n$ sorted integers $V$.
+The nullity is the dimension of the space of linear relations among the rows.
+
+\subtitulo{Two complementary verifications}
+\textbf{Identification.} The script \arq{amostra.py} compares complete tuples for
+all 36,231 primes in the interval before consulting the seeds. After excluding
+the 320 previously selected identifiers, it removes another 160 primes using seed
+72913 and samples 160 primes using seed 861281. At each stage, the population is
+sorted before calling \arq{random.Random(seed).sample}. Case 79
+(zero-indexed) has $c=924\,337$. In this 160-prime sample, the unique
+square product for $1\le k\le64$ occurs at $x=1177$, $k=1$.
+
+\textbf{Row-by-row check.} The script \arq{vetores_20261216.py} starts from the 160
+recovered primes and recomputes the factorizations by exact integer division. It uses
+highest-index pivoting to verify the rank over $\mathbb F_2$ and compares every
+vector in the archived order. This second computation confirms the proposed
+preimages; uniqueness across the full interval rests on the preceding exhaustive search.
+
+\textbf{Locating a vector.} In \arq{suplemento/indice_160.csv}, look up the
+case number and its closed range of global indices. In \arq{vetores_4107.csv},
+each index maps to $c$, block, stratum, $x,d,r$, and $V(d)$. Indices are
+zero-based. The reproduction index and checksums are provided in
+\arq{suplemento/README.md} and \arq{suplemento/SHA256SUMS}.
+
+\newpage
+\topo{02}{Notes on verification and corrections}
+The arithmetic verification programs rely exclusively on input files included
+in the local reproduction package, with SHA-256 checksums recorded in the
+accompanying manifest.
+
+\subtitulo{Distances and squarefree part}
+\textbf{Prime constants and composite examples.} The restriction for prime
+constants, the two parameterizations for $k=1,2$, and the composite-constant
+examples are proved directly in \S\S2--3 of the main paper. The factored
+equivalence in Theorem~2 and the refined bound for even $k$ sharpen those
+structural constraints.
+
+\textbf{Correction on the composite example $c=13\,118\,869$.} An earlier
+working note incorrectly stated that the square-product certificate for
+$c=13\,118\,869$ did not reveal a nontrivial divisor. In fact, for $x=3622$ and
+$k=1$, one obtains $Q(x)=15$, $Q(x+1)=7260$, $T=3637$, and $z=330$, whence
+\[
+               T-z=3307,\qquad T+z=3967.
+\]
+Thus the known position directly yields the prime factors of $c$ in this
+example. The computational cost of finding such a position remains unestimated.
+
+\subtitulo{Signs and pair counts}
+\textbf{Upper and lower branches.} Distinguishing the two signs
+$\varepsilon=\pm1$ in Theorem~5 is essential for counting nontrivial consecutive
+positions. A census restricted to the positive branch misses pairs whose only
+nontrivial position lies below $\sqrt c$. For instance, the prime pair
+$(3121,3613)$ yields $Q(3357)=-82^2$ and $Q(3358)=-3^2$, with no nontrivial
+upper position.
+
+Proposition~6 characterizes the intersection of the two branches and establishes
+the minimal ratio $q/p=181/13$. The application of Ford's Lemma~2 to
+Theorem~8 was suggested in an external referee report and verified in the
+current revision. No priority is claimed for the underlying identities or
+methods.
+
+\subtitulo{How to audit the reproduction}
+The reproduction index links each computational claim to its input files,
+verification script, and recorded output. Check first the bitmasks and the
+truncation order, then the two 24-bit denominators. Compare the direct search
+and class-counting methods up to 12 bits. The seven explicit examples of
+Theorem~8 verify the algebraic identities directly; the infinitude statement
+depends on Ford's lemma on prime linear forms.
+
+AI assistance was used in preparing this supplement and running the local
+exact-arithmetic Python~3 verifications.
+\end{document}

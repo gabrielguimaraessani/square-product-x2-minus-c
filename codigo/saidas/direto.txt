@@ -1,0 +1,16 @@
+Q7–Q8 | VERIFICAÇÃO FINITA | produtos diretos
+bits faixa pares acima abaixo ambos uniao
+8 inteira 253 0 0 0 0
+8 piso 66 0 0 0 0
+9 inteira 903 1 1 0 2
+9 piso 300 0 0 0 0
+10 inteira 2775 4 3 0 7
+10 piso 946 0 1 0 1
+11 inteira 9316 0 7 0 7
+11 piso 3160 0 1 0 1
+12 inteira 32385 14 12 0 26
+12 piso 10585 2 1 0 3
+OK | fonte 39 e controle de ímpares de fonte 249 até 12 bits
+OK | fonte 41 | primos ímpares até 257 | 1431 pares | 176730 posições
+OK | posições não triviais | 12 superiores | 22 inferiores
+OK | ambos apenas em (13,181) | 33 pares na união

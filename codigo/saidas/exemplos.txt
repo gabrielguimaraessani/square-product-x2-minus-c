@@ -1,0 +1,9 @@
+Q4–Q7 | VERIFICAÇÃO FINITA | exemplos e retratação
+OK | 8649 reescalas exatas | 1 <= c <= 31, 1 <= k <= 9, -15 <= x <= 15
+OK | fonte 161 | c=13 x=4 k=1 | Q=3,12
+OK | fonte 161 | c=7 x=3 k=2 | Q=2,18
+OK | fonte 161 | c=924337 x=1177 k=1 | Q=460992,463347
+OK | c=7 x=5 k=2 | Q=18,42 | produto 756 não quadrado
+OK | fonte 161 e fonte 160 | c=13118869 x=3622 | s=15 T=3637 z=330 | fatores 3307,3967
+OK | fonte 41 | c=11276173 x=3357 | Q=-6724,-9 z=246 | fatores -q,-p | sem ramo superior
+OK | família composta | 86 primos s de 7 a 1000, s = 3 módulo 4

@@ -1,0 +1,4 @@
+Verificação finita | 160 primos distintos | 81920 posições
+OK | 4107 vetores na ordem original | soma das nulidades = 912
+OK | índice, SHA-256 das 160 linhas originais e detalhe dos vetores
+A unicidade na faixa é verificada separadamente por amostra.py.

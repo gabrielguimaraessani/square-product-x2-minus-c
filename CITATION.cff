@@ -9,12 +9,15 @@ authors:
     orcid: "https://orcid.org/0000-0001-6289-2233"
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/square-product-x2-minus-c"
-# doi: [DOI-ZENODO]
+doi: "10.5281/zenodo.25437087"
+url: "https://zenodo.org/records/25437087"
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "When two values of x² − c have a square product"
   authors:
     - family-names: "Guimarães"
       given-names: "Gabriel Magalhães Nunes"
       orcid: "https://orcid.org/0000-0001-6289-2233"
   year: 2026
+  doi: "10.5281/zenodo.25437087"
+  url: "https://zenodo.org/records/25437087"
